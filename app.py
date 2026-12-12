@@ -144,7 +144,7 @@ CSS = ('body{font:16px system-ui,sans-serif;margin:0;background:linear-gradient(
        'button{padding:.65rem 1.1rem;background:linear-gradient(90deg,#1558a6,#2b7bd6);color:#fff;border:0;border-radius:8px;cursor:pointer;box-shadow:0 4px 12px #1558a640}'
        'table{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;overflow:hidden}'
        'th,td{padding:.6rem;text-align:left;border-bottom:1px solid #e6ecf5;vertical-align:top}'
-       'th{background:#eaf0f7}tr:hover{background:#f5f9ff}.scroll{overflow-x:auto}small,.muted{color:#5d6879}'
+       'th{background:#eaf0f7}tr:hover{background:#f5f9ff}.scroll{overflow-x:auto}small,.muted{color:#5d6879}' '@media(prefers-color-scheme:dark){body{background:linear-gradient(135deg,#0f172a,#1e293b);color:#e2e8f0}.card{background:rgba(30,41,59,.85);border-color:#334155}table{background:#1e293b}th{background:#334155}tr:hover{background:#273449}input,select,textarea{background:#0f172a;color:#e2e8f0;border-color:#475569}th,td{border-color:#334155}small,.muted{color:#94a3b8}nav a{color:#cbd5e1}}'
        '.overdue{color:#b00020;font-weight:600}summary{cursor:pointer;color:#1558a6}')
 
 
