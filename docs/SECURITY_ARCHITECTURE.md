@@ -1,7 +1,7 @@
 # SecureOps Audit — Security Architecture
 
 ## Trust Boundary
-Localhost only. No authentication/authorization in v1.3.1.
+Localhost only. No authentication/authorization in v1.3.1. Planned demo account: demo / DemoPass123! (local only, remove before distribution).
 
 ## Controls
 - Bind 127.0.0.1; Host header allow-list
