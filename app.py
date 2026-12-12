@@ -29,7 +29,7 @@ DATA_DIR = Path(os.environ.get('XDG_DATA_HOME', str(Path.home() / '.local' / 'sh
 DB = DATA_DIR / 'audit.sqlite3'
 
 # Allowed values for every dropdown. Anything else is rejected with HTTP 400.
-FRAMEWORKS = ['ISO/IEC 27001:2022', 'ISO/IEC 20000-1:2018', 'ISO 9001:2015', 'ISO 22301:2019', 'ISO 31000:2018', 'ISO/IEC 27017:2015', 'ISO/IEC 27018:2019', 'NIST CSF 2.0', 'CIS Controls v8', 'Custom']
+FRAMEWORKS = ['ISO/IEC 27001:2022', 'ISO/IEC 20000-1:2018', 'ISO 9001:2015', 'ISO 22301:2019', 'ISO 31000:2018', 'ISO/IEC 27017:2015', 'ISO/IEC 27018:2019', 'NIST CSF 2.0', 'CIS Controls v8', 'Data Center Audit', 'GRC Framework', 'AI Management (ISO/IEC 42001:2023)', 'Custom']
 PRIORITIES = ['High', 'Medium', 'Low']
 CHECK_STATUSES = ['Not Started', 'In Progress', 'Implemented', 'Not Applicable', 'Needs Improvement']
 SEVERITIES = ['Critical', 'High', 'Medium', 'Low', 'Informational']
