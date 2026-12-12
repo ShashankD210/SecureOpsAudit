@@ -14,7 +14,7 @@ MAX_FIELD = 5000
 
 
 def _port():
-    raw = os.environ.get('SECUREOPS_PORT', '8765')
+    raw = os.environ.get('SECUREOPS_PORT') or os.environ.get('PORT', '8765')
     try:
         port = int(raw)
     except ValueError:
@@ -36,8 +36,9 @@ SEVERITIES = ['Critical', 'High', 'Medium', 'Low', 'Informational']
 FINDING_STATUSES = ['Open', 'In Progress', 'Pending Validation', 'Closed']
 
 # Host/Origin values this server will accept (blocks DNS rebinding and cross-site writes).
-ALLOWED_HOSTS = {'%s:%d' % (HOST, PORT), 'localhost:%d' % PORT, '%s' % HOST}
-ALLOWED_ORIGINS = {'http://' + h for h in ALLOWED_HOSTS}
+ALLOWED_HOSTS = set(os.environ.get('SECUREOPS_ALLOWED_HOSTS','').split(',')) | {'%s:%d' % (HOST, PORT), 'localhost:%d' % PORT, '%s' % HOST, '127.0.0.1:%d' % PORT, HOST, 'localhost', '127.0.0.1'}
+ALLOWED_HOSTS = {h.strip() for h in ALLOWED_HOSTS if h.strip()}
+ALLOWED_ORIGINS = {'http://' + h for h in ALLOWED_HOSTS} | {'https://' + h for h in ALLOWED_HOSTS}
 # Per-process CSRF token, embedded in every form and verified on every POST.
 CSRF_TOKEN = secrets.token_urlsafe(32)
 
