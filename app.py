@@ -132,17 +132,18 @@ def is_overdue(due, status):
     return bool(due) and status != 'Closed' and due < date.today().isoformat()
 
 
-CSS = ('body{font:16px system-ui,sans-serif;margin:0;background:#f3f6fa;color:#192538}'
-       'header{background:#15263d;color:#fff;padding:1rem 5vw}nav a{color:#fff;margin-right:1rem}'
+CSS = ('body{font:16px system-ui,sans-serif;margin:0;background:linear-gradient(135deg,#eef3fb,#dde7f7);color:#192538}'
+       'header{background:linear-gradient(90deg,#0f2340,#1f4e8c);color:#fff;padding:1rem 5vw;box-shadow:0 4px 16px #0002}'
+       'nav a{color:#eaf2ff;margin-right:1rem;text-decoration:none}nav a:hover{text-decoration:underline}'
        'main{max-width:1200px;margin:1.4rem auto;padding:0 1rem}'
-       '.card{background:#fff;padding:1rem;margin:1rem 0;border-radius:10px;box-shadow:0 1px 5px #0001}'
+       '.card{background:rgba(255,255,255,.85);backdrop-filter:blur(8px);padding:1.1rem;margin:1rem 0;border-radius:14px;box-shadow:0 8px 24px #15263d1a;border:1px solid #ffffff80}'
        '.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem}'
-       'input,select,textarea{box-sizing:border-box;max-width:100%;padding:.55rem;border:1px solid #bbc5d2;border-radius:5px}'
-       'input[type=text],textarea{width:100%}label{display:block;margin:.5rem 0}'
-       'button{padding:.6rem .9rem;background:#1558a6;color:#fff;border:0;border-radius:5px;cursor:pointer}'
-       'table{border-collapse:collapse;width:100%;background:#fff}'
-       'th,td{padding:.55rem;text-align:left;border-bottom:1px solid #e0e5eb;vertical-align:top}'
-       'th{background:#eaf0f7}.scroll{overflow-x:auto}small,.muted{color:#5d6879}'
+       'input,select,textarea{box-sizing:border-box;max-width:100%;padding:.6rem;border:1px solid #c8d3e3;border-radius:8px;background:#fff}'
+       'input[type=text],textarea{width:100%}label{display:block;margin:.5rem 0;font-weight:500}'
+       'button{padding:.65rem 1.1rem;background:linear-gradient(90deg,#1558a6,#2b7bd6);color:#fff;border:0;border-radius:8px;cursor:pointer;box-shadow:0 4px 12px #1558a640}'
+       'table{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;overflow:hidden}'
+       'th,td{padding:.6rem;text-align:left;border-bottom:1px solid #e6ecf5;vertical-align:top}'
+       'th{background:#eaf0f7}tr:hover{background:#f5f9ff}.scroll{overflow-x:auto}small,.muted{color:#5d6879}'
        '.overdue{color:#b00020;font-weight:600}summary{cursor:pointer;color:#1558a6}')
 
 
