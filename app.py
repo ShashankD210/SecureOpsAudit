@@ -8,7 +8,7 @@ from datetime import date
 import csv, hmac, html, io, json, os, re, secrets, sqlite3, sys, traceback
 
 VERSION = '1.3.1'
-HOST = '127.0.0.1'
+HOST = os.environ.get('SECUREOPS_HOST', '127.0.0.1')
 MAX_BODY = 1_000_000
 MAX_FIELD = 5000
 
@@ -36,7 +36,7 @@ SEVERITIES = ['Critical', 'High', 'Medium', 'Low', 'Informational']
 FINDING_STATUSES = ['Open', 'In Progress', 'Pending Validation', 'Closed']
 
 # Host/Origin values this server will accept (blocks DNS rebinding and cross-site writes).
-ALLOWED_HOSTS = {'%s:%d' % (HOST, PORT), 'localhost:%d' % PORT}
+ALLOWED_HOSTS = {'%s:%d' % (HOST, PORT), 'localhost:%d' % PORT, '%s' % HOST}
 ALLOWED_ORIGINS = {'http://' + h for h in ALLOWED_HOSTS}
 # Per-process CSRF token, embedded in every form and verified on every POST.
 CSRF_TOKEN = secrets.token_urlsafe(32)
