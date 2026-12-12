@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: secureopsaudit
+    env: python
+    buildCommand: pip install --upgrade pip
+    startCommand: python app.py
+    envVars:
+      - key: SECUREOPS_HOST
+        value: 0.0.0.0
+      - key: SECUREOPS_ALLOWED_HOSTS
+        value: secureopsaudit.onrender.com
+      - key: XDG_DATA_HOME
+        value: /tmp
