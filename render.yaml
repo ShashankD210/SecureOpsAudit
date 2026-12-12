@@ -8,6 +8,6 @@ services:
       - key: SECUREOPS_HOST
         value: 0.0.0.0
       - key: SECUREOPS_ALLOWED_HOSTS
-        value: secureopsaudit.onrender.com
+        value: "*"
       - key: XDG_DATA_HOME
         value: /tmp

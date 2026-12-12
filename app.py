@@ -37,8 +37,13 @@ FINDING_STATUSES = ['Open', 'In Progress', 'Pending Validation', 'Closed']
 
 # Host/Origin values this server will accept (blocks DNS rebinding and cross-site writes).
 ALLOWED_HOSTS = set(os.environ.get('SECUREOPS_ALLOWED_HOSTS','').split(',')) | {'%s:%d' % (HOST, PORT), 'localhost:%d' % PORT, '127.0.0.1:%d' % PORT}
-ALLOWED_HOSTS = {h.strip() for h in ALLOWED_HOSTS if h.strip()}
-ALLOWED_ORIGINS = {'http://' + h for h in ALLOWED_HOSTS} | {'https://' + h for h in ALLOWED_HOSTS}
+if '*' in ALLOWED_HOSTS:
+    ALLOWED_HOSTS = None
+if ALLOWED_HOSTS is not None:
+    ALLOWED_HOSTS = {h.strip() for h in ALLOWED_HOSTS if h.strip()}
+    ALLOWED_ORIGINS = {'http://' + h for h in ALLOWED_HOSTS} | {'https://' + h for h in ALLOWED_HOSTS}
+else:
+    ALLOWED_ORIGINS = None
 # Per-process CSRF token, embedded in every form and verified on every POST.
 CSRF_TOKEN = secrets.token_urlsafe(32)
 
@@ -199,11 +204,11 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---------- request guards ----------
     def guard(self, post):
-        if self.headers.get('Host', '') not in ALLOWED_HOSTS:
+        if ALLOWED_HOSTS is not None and self.headers.get('Host', '') not in ALLOWED_HOSTS:
             return 'Invalid Host header'
         if post:
             origin = self.headers.get('Origin')
-            if origin is not None and origin not in ALLOWED_ORIGINS:
+            if origin is not None and ALLOWED_ORIGINS is not None and origin not in ALLOWED_ORIGINS:
                 return 'Cross-origin request blocked'
             if self.headers.get('Sec-Fetch-Site') not in (None, 'same-origin', 'none'):
                 return 'Cross-site request blocked'
