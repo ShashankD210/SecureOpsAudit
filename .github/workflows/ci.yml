@@ -11,3 +11,4 @@ jobs:
       - run: python -m py_compile app.py tests/smoke_test.py tests/security_probe.py
       - run: python tests/smoke_test.py
       - run: python tests/security_probe.py
+      - run: python -m pip install --upgrade pip bandit && bandit -r app.py -ll
