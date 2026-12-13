@@ -18,3 +18,4 @@
 - Plugin system for audit modules and OSINT providers.
 - Auth/RBAC, multi-user, tamper-evident logs, encrypted storage.
 - API layer for automation and CI integration.
+- Evidence upload: multipart handler, storage in data dir, DB table, virus scanning, size limits.
